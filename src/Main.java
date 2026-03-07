@@ -10,13 +10,15 @@ public class Main{
             String function = scan.nextLine();
             String[] commandSplit = function.split("\\s+");
             String commandFunction = commandSplit[0].toUpperCase();
+            int times = 0;
+            long sum =0;
             switch (commandFunction) {
                 case "HELP":
                     help();
                     break;
 
                 case "ADD_COURSE":
-                    if (commandSplit.length > 2) {
+                    if (commandSplit.length != 2) {
                         System.out.println("Invalid arguments for command, try again");
                         continue;
                     }
@@ -24,7 +26,7 @@ public class Main{
                     break;
 
                 case "ADD_PREREQ":
-                    if (commandSplit.length > 3) {
+                    if (commandSplit.length != 3) {
                         System.out.println("Invalid arguments for command, try again");
                         continue;
                     }
@@ -32,7 +34,7 @@ public class Main{
                     break;
 
                 case "PREREQS":
-                    if (commandSplit.length > 2) {
+                    if (commandSplit.length != 2) {
                         System.out.println("Invalid arguments for command, try again");
                         continue;
                     }
@@ -41,7 +43,7 @@ public class Main{
                     break;
 
                 case "COMPLETE":
-                    if (commandSplit.length > 3) {
+                    if (commandSplit.length != 3) {
                         System.out.println("Invalid arguments for command, try again");
                         continue;
                     }
@@ -49,7 +51,7 @@ public class Main{
                     break;
 
                 case "DONE":
-                    if (commandSplit.length > 2) {
+                    if (commandSplit.length != 2) {
                         System.out.println("Invalid arguments for command, try again");
                         continue;
                     }
@@ -57,11 +59,17 @@ public class Main{
                     break;
 
                 case "CAN_TAKE":
-                    if (commandSplit.length > 3) {
+                    times+=1;
+                    long start = System.nanoTime();
+                    if (commandSplit.length != 3) {
                         System.out.println("Invalid arguments for command, try again");
                         continue;
                     }
                     canTake(commandSplit[1], commandSplit[2]);
+                    long end = System.nanoTime();
+                    sum += (end-start);
+                    long average = sum/times;
+                    System.out.println("Command took (average time): " + average +" nanoseconds");
                     break;
 
                 case "EXIT":
@@ -144,7 +152,6 @@ public class Main{
 
     //7. Checking can student take the course
     private static void canTake(String student, String course) {
-
         //If course has no prereqs or unknown
         if (!prereqs.containsKey(course) || prereqs.get(course).isEmpty()) {
             System.out.println("YES");
